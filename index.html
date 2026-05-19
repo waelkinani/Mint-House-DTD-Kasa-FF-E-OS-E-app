@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FF&amp;E / OS&amp;E Checklist — Mint House by Kasa, Dallas Downtown</title>
+  <meta name="description" content="FF&E and OS&E inspection checklist for Mint House by Kasa – Dallas Downtown.">
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <!-- Kasa brand stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app" role="main">
+
+  <!-- ── Kasa header ─────────────────────────────────────────────────── -->
+  <header class="kasa-header">
+    <div class="kasa-wordmark">
+      <div class="kasa-logo-k" aria-hidden="true">K</div>
+      <span class="kasa-brand-name">Kasa</span>
+    </div>
+    <p class="kasa-property">Mint House by Kasa — Dallas Downtown</p>
+    <div class="kasa-divider"></div>
+    <div class="kasa-doc-title">
+      <h1>FF&amp;E / OS&amp;E Inspection Checklist</h1>
+      <span class="kasa-badge kasa-badge-ffe">FF&amp;E</span>
+      <span class="kasa-badge kasa-badge-ose">OS&amp;E</span>
+    </div>
+  </header>
+
+  <!-- ── Sheet destination ───────────────────────────────────────────── -->
+  <div class="sheet-dest">
+    <i class="ti ti-table" aria-hidden="true"></i>
+    <span>
+      Submitting to:
+      <a href="https://docs.google.com/spreadsheets/d/1kC-UgNC3ouwhviMMTiCnxVvcs-GALR9w98K8bBhDIi4/edit"
+         target="_blank" rel="noopener">
+        Mint House DTD-Kasa FF&amp;E OS&amp;E Master
+      </a>
+      › FFE_OSE_Reports
+    </span>
+  </div>
+
+  <div class="content">
+
+    <!-- ── Date bar ──────────────────────────────────────────────────── -->
+    <div class="date-bar">
+      <label for="d-mm">Inspection date</label>
+      <div class="date-inputs">
+        <input class="date-seg" type="text" id="d-mm" maxlength="2"
+          placeholder="MM" inputmode="numeric"
+          oninput="onDateInput('d-mm','d-dd',2)"
+          aria-label="Month">
+        <span class="date-sep" aria-hidden="true">/</span>
+        <input class="date-seg" type="text" id="d-dd" maxlength="2"
+          placeholder="DD" inputmode="numeric"
+          oninput="onDateInput('d-dd','d-yyyy',2)"
+          aria-label="Day">
+        <span class="date-sep" aria-hidden="true">/</span>
+        <input class="date-seg year" type="text" id="d-yyyy" maxlength="4"
+          placeholder="YYYY" inputmode="numeric"
+          oninput="onDateInput('d-yyyy',null,4)"
+          aria-label="Year">
+      </div>
+      <button class="date-today-btn" onclick="setToday()" type="button">
+        <i class="ti ti-calendar" aria-hidden="true"></i> Today
+      </button>
+      <span class="date-display" id="date-display" aria-live="polite"></span>
+    </div>
+
+    <!-- ── Unit / room type panel ────────────────────────────────────── -->
+    <div class="room-bar">
+      <div class="room-field">
+        <label for="unit-select">Unit number</label>
+        <select id="unit-select" onchange="onUnitChange()">
+          <option value="">— Select unit —</option>
+        </select>
+      </div>
+      <div class="room-field">
+        <label for="roomtype-select">Room type</label>
+        <select id="roomtype-select" disabled style="opacity:.6">
+          <option value="">—</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="room-extra">
+      <div class="verify-row">
+        <label class="verify-check" for="rt-confirm">
+          <input type="checkbox" id="rt-confirm" onchange="onConfirmChange()">
+          <span>Room type confirmed correct</span>
+        </label>
+        <span class="verify-confirmed" id="verify-confirmed" role="status">
+          <i class="ti ti-circle-check" aria-hidden="true"></i> Confirmed
+        </span>
+        <button class="reset-top-btn" onclick="resetRoomSection()" type="button">
+          <i class="ti ti-rotate" aria-hidden="true"></i> Reset
+        </button>
+      </div>
+      <div class="notes-field">
+        <label for="room-notes">Notes</label>
+        <textarea id="room-notes"
+          placeholder="Add any notes about this unit or room type…"></textarea>
+      </div>
+    </div>
+
+    <!-- ── Room info tag ─────────────────────────────────────────────── -->
+    <div id="room-info" class="room-info" aria-live="polite">
+      <span class="room-info-empty">Select a unit above to begin</span>
+    </div>
+
+    <!-- ── Kitchen type ──────────────────────────────────────────────── -->
+    <div class="kitchen-row">
+      <label for="kitchen-type">Kitchen type:</label>
+      <select id="kitchen-type" onchange="onKitchenChange()">
+        <option value="full">Full kitchen</option>
+        <option value="kitchenette">Kitchenette</option>
+        <option value="no-kitchen">No kitchen</option>
+      </select>
+    </div>
+
+    <!-- ── Stats ─────────────────────────────────────────────────────── -->
+    <div class="stats" role="region" aria-label="Checklist summary">
+      <div class="stat">
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-lbl">Total items</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-checked">0</div>
+        <div class="stat-lbl">Checked off</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="stat-pct">0%</div>
+        <div class="stat-lbl">Complete</div>
+      </div>
+    </div>
+
+    <!-- ── Tabs ──────────────────────────────────────────────────────── -->
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true"
+        onclick="switchTab('ffe')" type="button">
+        Furniture, fixtures &amp; equipment
+      </button>
+      <button class="tab" role="tab" aria-selected="false"
+        onclick="switchTab('ose')" type="button">
+        Operating supplies &amp; equipment
+      </button>
+    </div>
+
+    <!-- ── Progress ──────────────────────────────────────────────────── -->
+    <div class="progress-wrap" role="progressbar"
+      aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+      aria-label="Checklist completion">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="prog-num">0 / 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- ── Checklist ─────────────────────────────────────────────────── -->
+    <div id="list-container"></div>
+
+    <!-- ── Submit ────────────────────────────────────────────────────── -->
+    <div class="submit-bar">
+      <button class="submit-btn" onclick="openSubmitModal()" type="button">
+        <i class="ti ti-send" aria-hidden="true"></i> Submit to Google Sheets
+      </button>
+    </div>
+
+  </div><!-- /content -->
+
+</div><!-- /app -->
+
+<!-- ── Submit modal ──────────────────────────────────────────────────── -->
+<div class="modal-backdrop" id="modal-backdrop" role="dialog"
+  aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+
+    <!-- Form view -->
+    <div id="modal-form-view">
+      <h2 id="modal-title">
+        <i class="ti ti-alert-triangle" style="font-size:17px;color:#BA7517"
+          aria-hidden="true"></i>
+        Submit report
+      </h2>
+      <p>You're about to send this checklist to the master Google Sheet.</p>
+
+      <div class="modal-dest">
+        <i class="ti ti-table" aria-hidden="true"></i>
+        <span>
+          <strong>Mint House DTD-Kasa FF&amp;E OS&amp;E Master</strong>
+          <small>Tab: FFE_OSE_Reports · <span id="modal-row-count"></span> rows</small>
+        </span>
+      </div>
+
+      <div class="modal-warning">
+        <strong>Warning:</strong> Submitting will transfer all checklist data to
+        Google Sheets and <strong>reset this form</strong>. This cannot be undone.
+      </div>
+
+      <div class="modal-actions">
+        <button class="modal-cancel" onclick="closeModal()" type="button">
+          Cancel
+        </button>
+        <button class="modal-confirm" id="modal-confirm-btn"
+          onclick="doSubmit()" type="button">
+          <i class="ti ti-send" aria-hidden="true"></i> Submit
+        </button>
+      </div>
+    </div>
+
+    <!-- Success view -->
+    <div class="modal-success" id="modal-success-view" role="alert">
+      <div class="modal-success-icon">
+        <i class="ti ti-circle-check" aria-hidden="true"></i>
+      </div>
+      <p class="modal-success-title">Data submitted</p>
+      <small id="success-detail"></small>
+      <div style="margin-top:1.25rem;display:flex;justify-content:center">
+        <button class="modal-confirm" onclick="closeModal()" type="button">
+          Done
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── App script ─────────────────────────────────────────────────────── -->
+<script src="script.js"></script>
+
+</body>
+</html>
